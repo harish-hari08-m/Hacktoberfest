@@ -1,20 +1,38 @@
-#include<iostream>
+#include <iostream>
 using namespace std;
 
-int main(){
-int n;
-cin>>n;
+/*
+  This program prints a pattern of 1s and 0s.
+  Rule:
+  If (row + column) is even → print 1
+  If (row + column) is odd  → print 0
+*/
 
-for(int i=1;i<=n;i++){
-    for(int j=1;j<=i;j++){
-        if((i+j)%2==0){
-            cout<<"1 ";
-        }else{
-            cout<<"0 ";
-        }
+int main() {
+    int n;
+
+    cout << "Enter number of rows: ";
+    cin >> n;
+
+    // Validate input
+    if (n <= 0) {
+        cout << "Please enter a positive number." << endl;
+        return 0;
     }
-    cout<<endl;
-}
+
+    for (int row = 1; row <= n; row++) {
+        for (int col = 1; col <= row; col++) {
+
+            // Check even or odd
+            if ((row + col) % 2 == 0) {
+                cout << "1 ";
+            } else {
+                cout << "0 ";
+            }
+
+        }
+        cout << endl;
+    }
 
     return 0;
 }
